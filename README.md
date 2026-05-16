@@ -1,41 +1,46 @@
 # AI Engineering Portfolio — Dmitry Dmitriadi
 
-Central index for documentation-only case studies covering my work in LLM agents, retrieval infrastructure, AI-assisted browser automation, and LLM observability.
+> Hub for four production-oriented AI engineering case studies covering multi-agent orchestration, retrieval and memory for live conversational AI, resilient browser automation against drift-prone targets, and a unified observability + evaluation stack for both categories of system.
 
-## About
+## About Me
 
-I'm an AI Engineer focused on production-oriented LLM systems. My work spans multi-agent orchestration, retrieval and memory design for agents, automation frameworks with LLM-assisted recovery, and the observability/evaluation layers that keep these systems honest.
+I'm an AI Engineer who builds LLM systems that have to stay alive against hostile, drift-prone environments — anti-bot detection, target UIs that change without notice, real-time cost constraints, prompt-injection probes, providers that fail silently. My work is shaped by one observation: the gap between an AI system that demos well and one that operates well is mostly observability, failure taxonomy, and the discipline to design for the edge cases that LLMs alone don't handle.
+
+Each project below is a working answer to a specific class of "this doesn't stay alive in production" problem.
+
+## Featured Projects
+
+| Project | One-liner |
+|---|---|
+| [multi-agent-workflow-platform](https://github.com/DmitryDmitriadi/multi-agent-workflow-platform) | A live AI consultant — typed stage graph, source-grounded knowledge, reviewer-gated utterances, in-process cost guardian. Sub-second per-turn end-to-end. |
+| [rag-memory-infrastructure](https://github.com/DmitryDmitriadi/rag-memory-infrastructure) | Five-layer retrieval + memory for live conversational AI. Hybrid BM25 + vector at sub-100 ms p95. Source-attributed responses. |
+| [ai-browser-automation-framework](https://github.com/DmitryDmitriadi/ai-browser-automation-framework) | Multi-tenant browser automation: self-healing locators, CDP closed-shadow pierce, anti-detect Layer A + B. L3 reliability tier targets 12-month MTBF. |
+| [llm-observability-evaluation](https://github.com/DmitryDmitriadi/llm-observability-evaluation) | Unified observability + evaluation for automation and conversational agents. Versioned error catalog with operator actions. Cost meters as active enforcement. |
+
+The four projects are designed to fit together: the conversational platform calls the retrieval layer, both emit traces and errors into the observability stack, and the same observability contract wraps the browser automation framework.
 
 ## Specialization
 
-- Designing multi-agent workflows: orchestrator, workers, reviewers, safety layer
-- Building retrieval and memory infrastructure (hybrid BM25 + vector, curated memory, failure memory)
-- AI-assisted browser automation with deterministic flows, state detection, and LLM recovery
-- LLM observability and evaluation pipelines (tracing, reviewer agents, structured-output validation)
-- Working with structured outputs, MCP integrations, and prompt engineering
-
-## Projects
-
-| Project | Focus |
-|---|---|
-| [multi-agent-workflow-platform](https://github.com/DmitryDmitriadi/multi-agent-workflow-platform) | Orchestrator + worker + reviewer agents, shared memory, MCP, safety layer |
-| [rag-memory-infrastructure](https://github.com/DmitryDmitriadi/rag-memory-infrastructure) | Hybrid retrieval (BM25 + Qdrant), curated/failure memory, metadata ranking |
-| [ai-browser-automation-framework](https://github.com/DmitryDmitriadi/ai-browser-automation-framework) | Playwright flows with LLM watchdog and human escalation |
-| [llm-observability-evaluation](https://github.com/DmitryDmitriadi/llm-observability-evaluation) | Tracing, reviewer agents, quality gates, output validation |
+- Designing multi-agent workflows with explicit stage graphs, reviewer-gated outputs, and safety layers — not free-form ReAct loops.
+- Building retrieval and memory infrastructure for agents that operate over weeks or months on the same problem, with source attribution as a first-class data model.
+- Resilient browser automation: typed failure taxonomies, attribute-similarity self-healing locators, CDP-level shadow-DOM piercing, anti-detect across static and behavioural layers, state-machine resume after crash.
+- LLM observability and evaluation: tracing across agent / tool / LLM-call layers, reviewer agents as quality gates, versioned error catalogs that turn opaque stack traces into operator actions.
+- Structured outputs, MCP integrations, prompt-injection-resistant prompt design.
 
 ## Tech Stack
 
 **LLM / Agents** — LangGraph, LangChain, OpenClaw, NemoClaw, MCP, structured outputs
-**Retrieval / Memory** — Qdrant, BM25, metadata filtering, hybrid search
-**Observability** — Langfuse, Phoenix, evaluation workflows, quality gates
-**Automation** — Playwright, browser state detection, REST APIs
-**Infrastructure** — Python, Docker, Redis, PostgreSQL, Azure
+**Retrieval / Memory** — Qdrant, BM25, hybrid search, metadata filtering, cross-encoder rerank
+**Observability** — Langfuse, Phoenix, evaluation harnesses, quality gates in CI
+**Conversational AI** — real-time video / avatar APIs, OpenAI-compatible LLM endpoints, webhook reconciliation
+**Automation** — Chromium browser drivers, Chrome DevTools Protocol, residential proxies, ffmpeg pipelines
+**Infrastructure** — Python, TypeScript, Next.js, Docker, Redis, PostgreSQL, Azure
 **Other** — n8n, ComfyUI, Git
-
-## Source Code Notice
-
-Source code is private due to security and confidentiality reasons. This repository contains a technical case study, architecture overview, and selected implementation notes.
 
 ## Contact
 
 [ddmitriadi@gmail.com](mailto:ddmitriadi@gmail.com)
+
+---
+
+Architecture, technical decisions, and trade-offs are documented publicly across the linked repositories. Implementation is private under NDA.
