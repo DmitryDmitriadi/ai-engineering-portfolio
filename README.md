@@ -29,12 +29,13 @@ The four projects are designed to fit together: the conversational platform call
 
 ## Tech Stack
 
-**LLM / Agents** — LangGraph, LangChain, OpenClaw, NemoClaw, MCP, structured outputs
-**Retrieval / Memory** — Qdrant, BM25, hybrid search, metadata filtering, cross-encoder rerank
-**Observability** — Langfuse, Phoenix, evaluation harnesses, quality gates in CI
+**LLM / Agents** — LangGraph, LangChain, OpenClaw, NemoClaw, MCP, agentic AI, structured outputs, prompt engineering
+**Models / Providers** — OpenAI, Anthropic / Claude, model-agnostic LLM endpoint design, function calling, tool use
+**Retrieval / Memory** — Qdrant, BM25, RAG, vector search, embeddings, hybrid search, metadata filtering, cross-encoder rerank
+**Observability / Evaluation** — Langfuse, Phoenix, LLM evaluation, evaluation harnesses, quality gates in CI, tracing
 **Conversational AI** — real-time video / avatar APIs, OpenAI-compatible LLM endpoints, webhook reconciliation
-**Automation** — Chromium browser drivers, Chrome DevTools Protocol, residential proxies, ffmpeg pipelines
-**Infrastructure** — Python, TypeScript, Next.js, Docker, Redis, PostgreSQL, Azure
+**Automation** — Chromium browser drivers, Chrome DevTools Protocol, Playwright, residential proxies, ffmpeg pipelines
+**Infrastructure** — Python, TypeScript, Next.js, Docker, Redis, PostgreSQL, Azure, REST APIs
 **Other** — n8n, ComfyUI, Git
 
 ## Contact
